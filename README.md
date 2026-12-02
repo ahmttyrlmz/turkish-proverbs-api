@@ -92,6 +92,10 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+## Dataset scope
+
+The initial dataset contains 30 entries. Literal translations and explanations are editorial interpretations; English equivalents are approximate. Individual reference sources have not yet been recorded. Contributions should include verifiable references and avoid copying copyrighted dictionary definitions.
+
 ## Contributing
 
 New proverbs are welcome. Add an entry to `app/data/proverbs.json` with the next available `id`, fill in every field (use `null` for `english_equivalent` if there is no real equivalent), and run `pytest` before opening a pull request.
