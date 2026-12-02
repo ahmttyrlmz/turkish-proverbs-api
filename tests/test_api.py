@@ -1,4 +1,5 @@
 import json
+import unicodedata
 
 import pytest
 from fastapi.testclient import TestClient
@@ -16,14 +17,15 @@ def test_health():
 
 def test_list_proverbs_returns_page():
     body = client.get("/proverbs").json()
-    assert body["total"] == 30
+    assert body["total"] == len(json.loads(DATA_FILE.read_text(encoding="utf-8")))
     assert len(body["items"]) == 20
     assert body["items"][0]["turkish"] == "Damlaya damlaya göl olur."
 
 
 def test_pagination():
-    body = client.get("/proverbs", params={"limit": 5, "offset": 25}).json()
-    assert [p["id"] for p in body["items"]] == [26, 27, 28, 29, 30]
+    total = len(json.loads(DATA_FILE.read_text(encoding="utf-8")))
+    body = client.get("/proverbs", params={"limit": 5, "offset": total - 5}).json()
+    assert [p["id"] for p in body["items"]] == list(range(total - 4, total + 1))
 
 
 @pytest.mark.parametrize("limit", [0, 101])
@@ -88,6 +90,7 @@ def test_tags():
 
 def test_normalize():
     assert normalize("IŞIK Ağaç İstanbul") == "isik agac istanbul"
+    assert normalize(unicodedata.normalize("NFD", "İŞİT sükût")) == "isit sukut"
 
 
 def test_dataset_is_valid():
