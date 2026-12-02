@@ -2,6 +2,7 @@
 
 import json
 import random
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -17,6 +18,7 @@ def normalize(text: str) -> str:
 
     This lets users search without a Turkish keyboard: "sukut" matches "sükût".
     """
+    text = unicodedata.normalize("NFC", text)
     text = text.replace("I", "ı").replace("İ", "i").lower()
     return text.translate(_ASCII_FOLD)
 
